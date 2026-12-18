@@ -1,0 +1,46 @@
+{
+  "name": "anan-pet",
+  "version": "1.0.0",
+  "description": "夏目安安 AI 桌宠 - Live2D 风格桌面宠物",
+  "productName": "夏目安安",
+  "main": "main.js",
+  "author": "DSH",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "smoke": "electron . --smoke",
+    "dist": "electron-builder --win portable"
+  },
+  "devDependencies": {
+    "electron": "^33.0.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.dsh.ananpet",
+    "productName": "夏目安安",
+    "asar": true,
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "settings.json",
+      "renderer/**/*",
+      "assets/web/**/*",
+      "assets/tray.png",
+      "assets/icon.ico"
+    ],
+    "win": {
+      "target": [
+        { "target": "portable", "arch": ["x64"] }
+      ],
+      "icon": "assets/icon.ico",
+      "signAndEditExecutable": false
+    },
+    "portable": {
+      "artifactName": "夏目安安.exe"
+    },
+    "compression": "normal"
+  }
+}
